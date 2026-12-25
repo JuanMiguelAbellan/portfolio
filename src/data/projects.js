@@ -11,6 +11,40 @@ import previewReciclab2bStats from '../assets/previews/reciclab2b-stats.webp'
 
 export const projects = [
   {
+    id: 'agent-control-tower',
+    featured: true,
+    title: 'Agent Control Tower',
+    summary: {
+      es: 'Panel de control para un agente con herramientas reales: cada tool call, cada fallo y la calidad medida a lo largo del tiempo.',
+      en: 'A control room for a tool-using agent: every tool call, every failure, and quality measured over time.',
+    },
+    description: {
+      es: 'Monorepo (npm workspaces) que junta el resto de mis proyectos de agentes en un sistema completo: un agente ReAct (react-agent-loop) conectado por MCP real a docs-search-mcp y mcp-write-safe, detrás de una API que graba cada ejecución paso a paso y un dashboard que la muestra en vivo — chat con el trace en streaming, historial de ejecuciones, métricas de uso de herramientas y la calidad de agent-quality (variante de agent-eval con estos tools reales) representada en el tiempo. Nada de Ollama alojado 24/7: el modelo es el tuyo propio, en local.',
+      en: 'An npm-workspaces monorepo that ties the rest of my agent projects into one working system: a ReAct agent (react-agent-loop) connected over real MCP to docs-search-mcp and mcp-write-safe, behind an API that records every run step by step and a dashboard that shows it live — a chat panel streaming the trace, a run history, tool-usage metrics, and agent-quality (an agent-eval variant for these real tools) scored over time. No 24/7-hosted Ollama: the model is the visitor\'s own, running locally.',
+    },
+    highlights: {
+      es: [
+        'mcp-agent-bridge: conecta cualquier servidor MCP real (no un mock) a react-agent-loop, convirtiendo su esquema JSON en las pistas de parámetros que el agente necesita — probado primero contra un cliente MCP en memoria y después contra el CLI real de docs-search-mcp por stdio.',
+        'Cada tool call, resultado y error queda grabado con timestamps en un trace persistente; nada se pierde si el navegador se cierra a mitad de una respuesta.',
+        'Bug real encontrado solo al probarlo en un navegador de verdad, no en los tests: escribir la cabecera SSE a mano (reply.raw.writeHead) se salta el pipeline normal de Fastify, así que @fastify/cors dejaba de aplicarse justo en /chat y /evals/run — con test de regresión una vez corregido.',
+        'El parser de SSE del cliente está hecho a mano (fetch + ReadableStream, no EventSource: este necesita cuerpo JSON en el POST), probado contra una respuesta partida en trozos de red arbitrarios, incluido un frame cortado a mitad de campo.',
+        'Decisión de coste deliberada: nada de Postgres alojado ni de inferencia 24/7 — persistencia en un fichero JSON (mismo patrón que mcp-write-safe) y el modelo corre en el Ollama local del propio visitante.',
+      ],
+      en: [
+        "mcp-agent-bridge: connects any real MCP server (not a mock) to react-agent-loop, converting its JSON schema into the parameter hints the agent needs — tested first against an in-memory MCP client, then against docs-search-mcp's real CLI over stdio.",
+        'Every tool call, result and error is recorded with timestamps into a persistent trace; nothing is lost if the browser closes mid-answer.',
+        "A real bug caught only by testing in an actual browser, not by the test suite: writing the SSE header by hand (reply.raw.writeHead) bypasses Fastify's normal pipeline, so @fastify/cors silently stopped applying to /chat and /evals/run — fixed, with a regression test.",
+        "The client's SSE parser is hand-rolled (fetch + ReadableStream, not EventSource, since that can't send a JSON POST body), tested against a response split across arbitrary network chunks, including one cut mid-field.",
+        'A deliberate cost decision: no hosted Postgres, no 24/7 inference — JSON-file persistence (same pattern as mcp-write-safe) and the model runs on the visitor\'s own local Ollama.',
+      ],
+    },
+    tech: ['TypeScript', 'React', 'Fastify', 'MCP', 'react-agent-loop', 'Ollama', 'Server-Sent Events', 'npm workspaces'],
+    links: {
+      demo: 'https://agent-control-tower-jmabellan.vercel.app',
+      github: 'https://github.com/JuanMiguelAbellan/agent-control-tower',
+    },
+  },
+  {
     id: 'reciclab2b',
     featured: false,
     title: 'ReciclaB2B',
