@@ -302,11 +302,11 @@ export const projects = [
     },
     highlights: {
       es: [
-        '5 herramientas sin coste ni claves; lectura de ficheros y listado de directorio con sandboxing real contra path traversal.',
+        '7 herramientas sin coste ni claves; lectura de ficheros y listado de directorio con sandboxing real contra path traversal.',
         'Validado en real contra el Ollama de producción de IADocuments, encadenando dos herramientas con datos reales.',
       ],
       en: [
-        '5 free, keyless tools; file reading and directory listing with real path-traversal sandboxing.',
+        '7 free, keyless tools; file reading and directory listing with real path-traversal sandboxing.',
         'Validated live against IADocuments\' production Ollama instance, chaining two tools with real data.',
       ],
     },
