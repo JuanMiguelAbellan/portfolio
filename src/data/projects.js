@@ -41,7 +41,6 @@ export const projects = [
     },
     tech: ['Laravel', 'Inertia.js', 'React', 'TypeScript', 'Filament', 'Laravel Reverb', 'Tailwind'],
     links: {
-      demo: 'https://web-production-4d6ac.up.railway.app',
       github: 'https://github.com/JuanMiguelAbellan/reciclab2b',
     },
   },
@@ -147,7 +146,6 @@ export const projects = [
     },
     tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Playwright', 'Docker', 'GitHub Actions', 'Railway'],
     links: {
-      demo: 'https://web-production-acd80.up.railway.app',
       github: 'https://github.com/JuanMiguelAbellan/reservas',
     },
   },
@@ -184,7 +182,6 @@ export const projects = [
     },
     tech: ['React', 'Fastify', 'TypeScript', 'PostgreSQL', 'Server-Sent Events', 'Playwright', 'Docker', 'Railway'],
     links: {
-      demo: 'https://web-production-1e9f.up.railway.app',
       github: 'https://github.com/JuanMiguelAbellan/tablero',
     },
   },
