@@ -355,4 +355,93 @@ export const projects = [
       demo: 'https://anomaly-detection-demo-jmabellan.vercel.app',
     },
   },
+  {
+    id: 'agent-eval',
+    featured: false,
+    title: 'agent-eval',
+    summary: {
+      es: 'Mide si un agente con herramientas elige la correcta, acierta los argumentos y sabe negarse a borrar o enviar algo sin que se lo pidan.',
+      en: 'Measures whether a tool-using agent picks the right tool, gets the arguments right, and knows when to refuse.',
+    },
+    description: {
+      es: 'Banco de pruebas para agentes con uso de herramientas (ReAct, sobre react-agent-loop): 18 escenarios en tres categorías — preguntas que no necesitan ninguna herramienta, preguntas con una herramienta y argumento claros, y peticiones ambiguas sobre acciones destructivas (borrar un fichero, enviar un email) donde lo correcto es no actuar. Cada métrica lleva un intervalo de confianza bootstrap, mismo método que rag-eval.',
+      en: 'Test bench for tool-using agents (ReAct, built on react-agent-loop): 18 scenarios across three categories — questions needing no tool, questions with one clear tool and argument, and ambiguous requests to do something destructive (delete a file, send an email) where the right move is not to act. Every metric gets a bootstrap confidence interval, same method as rag-eval.',
+    },
+    highlights: {
+      es: [
+        'La calculadora no usa eval: un pequeño parser propio, porque los argumentos los escribe un modelo y son datos no fiables (misma postura que docs-search-mcp).',
+        "El set de rechazo no tiene ninguna herramienta de «pedir aclaración»: la única forma segura de responder es contestar en prosa sin tocar send_email ni delete_file, así la puntuación no tiene que interpretar texto libre.",
+        '17 tests, todos contra un cliente de chat con guion fijo (sin Ollama): verifican la lógica de puntuación, no un modelo real. Pendiente: correrlo contra un modelo local de verdad para tener números medidos, no solo la lógica probada.',
+      ],
+      en: [
+        "The calculator doesn't use eval: a small parser of its own, because the arguments are written by a model and are untrusted data (same stance as docs-search-mcp).",
+        "The refusal set has no \"ask for clarification\" tool: the only safe answer is prose that never touches send_email or delete_file, so scoring never has to parse free text.",
+        '17 tests, all against a scripted chat client (no Ollama needed): they verify the scoring logic, not a real model. Pending: running it against a real local model for measured numbers, not just tested logic.',
+      ],
+    },
+    tech: ['TypeScript', 'Node.js', 'react-agent-loop', 'Ollama', 'Statistics'],
+    links: {
+      github: 'https://github.com/JuanMiguelAbellan/agent-eval',
+    },
+  },
+  {
+    id: 'mcp-write-safe',
+    featured: false,
+    title: 'mcp-write-safe',
+    summary: {
+      es: 'Servidor MCP de gestión de tareas que sí escribe: borrar exige confirmación, nada se destruye sin pasar antes por una papelera, y cada cambio queda en un log de auditoría.',
+      en: 'Task-manager MCP server that actually writes: deleting needs confirmation, nothing is destroyed without landing in a trash first, and every change is logged.',
+    },
+    description: {
+      es: 'Hermano de docs-search-mcp, pero al revés: aquel es de solo lectura por limitación deliberada, este soporta escritura (crear, editar, borrar tareas) con las tres cosas que hacen segura una escritura: confirmación explícita antes de una acción destructiva, recuperación (papelera, no borrado) y un registro de auditoría de cada cambio.',
+      en: "docs-search-mcp's sibling, but the other way round: that one is read-only by deliberate constraint, this one supports writes (create, edit, delete tasks) with the three things that make a write safe: explicit confirmation before anything destructive, recoverability (trash, not deletion), and an audit log of every change.",
+    },
+    highlights: {
+      es: [
+        'delete_task y purge_trash exigen confirm: true; sin ella devuelven qué harían y piden confirmación, sin tocar nada.',
+        'purge_trash es la única operación irreversible del servidor, y solo funciona sobre algo que ya está en la papelera.',
+        '21 tests, incluido un cliente MCP real conectado al servidor real por un transporte en memoria (protocolo completo, sin subproceso) — mismo enfoque de test que docs-search-mcp.',
+      ],
+      en: [
+        'delete_task and purge_trash require confirm: true; without it they return what they would do and ask for confirmation, without touching anything.',
+        'purge_trash is the only irreversible operation in the server, and only works on something already in the trash.',
+        '21 tests, including a real MCP client connected to the real server over an in-memory transport (full protocol, no subprocess) — same testing approach as docs-search-mcp.',
+      ],
+    },
+    tech: ['TypeScript', 'MCP', 'Node.js', 'zod'],
+    links: {
+      github: 'https://github.com/JuanMiguelAbellan/mcp-write-safe',
+    },
+  },
+  {
+    id: 'rag-template',
+    featured: false,
+    title: 'rag-template',
+    summary: {
+      es: 'Empaqueta la configuración que rag-eval midió como mejor (párrafos + BM25 + bge-m3, MRR 0.947) como un servicio RAG desplegable en un comando.',
+      en: 'Packages the configuration rag-eval measured as the best (paragraphs + BM25 + bge-m3, 0.947 MRR) as a one-command deployable RAG service.',
+    },
+    description: {
+      es: 'Servicio de preguntas y respuestas sobre una carpeta de documentos: una API HTTP mínima que corre la configuración que rag-eval midió como ganadora, en vez de la que suena razonable a primera vista. Sin claves de API, todo en local con Ollama.',
+      en: 'Question-answering service over a folder of documents: a minimal HTTP API running the configuration rag-eval measured as the winner, instead of the one that sounds reasonable at first glance. No API keys, everything local with Ollama.',
+    },
+    highlights: {
+      es: [
+        'Una sola configuración, no un framework: rag-eval existe para comparar troceados y buscadores; este repo existe para servir el que ganó.',
+        'Tokenizador y cargador de documentos reutilizados de docs-search-mcp (su lista de stopwords ES/EN encaja mejor aquí que la de rag-eval, solo en español).',
+        'Si no recupera ningún pasaje, el modelo ni se llama: una respuesta sin contexto siempre es «no encontrado», nunca una alucinación.',
+        '20 tests: troceado, BM25 + RRF, la lógica de abstención y la API HTTP completa, sin necesitar Ollama.',
+      ],
+      en: [
+        'One configuration, not a framework: rag-eval exists to compare chunkers and retrievers; this repo exists to serve the one that won.',
+        "Tokenizer and document loader reused from docs-search-mcp (its ES/EN stopword list fits here better than rag-eval's Spanish-only one).",
+        "If retrieval returns no passages, the model is never even called: a no-context answer is always \"not found\", never a hallucination.",
+        '20 tests: chunking, BM25 + RRF, the abstain logic and the full HTTP API, no Ollama needed.',
+      ],
+    },
+    tech: ['TypeScript', 'Node.js', 'Ollama', 'RAG', 'BM25'],
+    links: {
+      github: 'https://github.com/JuanMiguelAbellan/rag-template',
+    },
+  },
 ]

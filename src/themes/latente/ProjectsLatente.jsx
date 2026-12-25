@@ -38,6 +38,7 @@ function VistaPreviaFlotante({ activoRef }) {
   useEffect(() => {
     activoRef.current = {
       show(p) {
+        if (!p.img) return
         elRef.current?.classList.add('prl_preview--visible')
         if (imgElRef.current && imgElRef.current.getAttribute('src') !== p.img) imgElRef.current.setAttribute('src', p.img)
         if (capRef.current) capRef.current.textContent = p.techTop.join(' / ')
