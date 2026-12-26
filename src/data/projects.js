@@ -8,12 +8,19 @@ import previewReservas from '../assets/previews/reservas.webp'
 import previewTablero from '../assets/previews/tablero.webp'
 import previewDocsSearchMcp from '../assets/previews/docs-search-mcp.webp'
 import previewReciclab2bStats from '../assets/previews/reciclab2b-stats.webp'
+import previewAgentControlTower from '../assets/previews/agent-control-tower.webp'
+import previewIncidentCopilot from '../assets/previews/incident-copilot.webp'
+import previewAiSecurityReviewer from '../assets/previews/ai-security-reviewer.webp'
+import previewAgentEval from '../assets/previews/agent-eval.webp'
+import previewMcpWriteSafe from '../assets/previews/mcp-write-safe.webp'
+import previewRagTemplate from '../assets/previews/rag-template.webp'
 
 export const projects = [
   {
     id: 'agent-control-tower',
     featured: true,
     title: 'Agent Control Tower',
+    preview: previewAgentControlTower,
     summary: {
       es: 'Panel de control para un agente con herramientas reales: cada tool call, cada fallo y la calidad medida a lo largo del tiempo.',
       en: 'A control room for a tool-using agent: every tool call, every failure, and quality measured over time.',
@@ -48,6 +55,7 @@ export const projects = [
     id: 'incident-copilot',
     featured: true,
     title: 'Incident Copilot',
+    preview: previewIncidentCopilot,
     summary: {
       es: 'Un Isolation Forest propio detecta anomalías reales; un agente investiga y propone una solución que solo se ejecuta si una persona la aprueba.',
       en: 'A from-scratch Isolation Forest flags real anomalies; an agent investigates and proposes a fix that only runs once a human approves it.',
@@ -80,6 +88,7 @@ export const projects = [
     id: 'ai-security-reviewer',
     featured: true,
     title: 'AI Security Reviewer',
+    preview: previewAiSecurityReviewer,
     summary: {
       es: 'Seis detectores de vulnerabilidades hechos desde cero; dos de ellos demostrados explotables de verdad, no solo detectados.',
       en: 'Six from-scratch vulnerability detectors; two of them proven exploitable for real, not just matched.',
@@ -457,6 +466,7 @@ export const projects = [
     id: 'agent-eval',
     featured: false,
     title: 'agent-eval',
+    preview: previewAgentEval,
     summary: {
       es: 'Mide si un agente con herramientas elige la correcta, acierta los argumentos y sabe negarse a borrar o enviar algo sin que se lo pidan.',
       en: 'Measures whether a tool-using agent picks the right tool, gets the arguments right, and knows when to refuse.',
@@ -486,6 +496,7 @@ export const projects = [
     id: 'mcp-write-safe',
     featured: false,
     title: 'mcp-write-safe',
+    preview: previewMcpWriteSafe,
     summary: {
       es: 'Servidor MCP de gestión de tareas que sí escribe: borrar exige confirmación, nada se destruye sin pasar antes por una papelera, y cada cambio queda en un log de auditoría.',
       en: 'Task-manager MCP server that actually writes: deleting needs confirmation, nothing is destroyed without landing in a trash first, and every change is logged.',
@@ -515,6 +526,7 @@ export const projects = [
     id: 'rag-template',
     featured: false,
     title: 'rag-template',
+    preview: previewRagTemplate,
     summary: {
       es: 'Empaqueta la configuración que rag-eval midió como mejor (párrafos + BM25 + bge-m3, MRR 0.947) como un servicio RAG desplegable en un comando.',
       en: 'Packages the configuration rag-eval measured as the best (paragraphs + BM25 + bge-m3, 0.947 MRR) as a one-command deployable RAG service.',
