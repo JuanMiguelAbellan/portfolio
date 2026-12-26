@@ -45,6 +45,70 @@ export const projects = [
     },
   },
   {
+    id: 'incident-copilot',
+    featured: true,
+    title: 'Incident Copilot',
+    summary: {
+      es: 'Un Isolation Forest propio detecta anomalías reales; un agente investiga y propone una solución que solo se ejecuta si una persona la aprueba.',
+      en: 'A from-scratch Isolation Forest flags real anomalies; an agent investigates and proposes a fix that only runs once a human approves it.',
+    },
+    description: {
+      es: 'Un agente de guardia. Un Isolation Forest hecho desde cero vigila tres servicios simulados y, cuando detecta una anomalía sostenida, abre un incidente. Un agente (react-agent-loop, sobre herramientas MCP reales) puede entonces investigar — leer el histórico de métricas y los logs, diagnosticar, y recomendar restart_service o scale_service — ambas herramientas se niegan a ejecutarse sin que una persona pulse aprobar, y aun aprobadas, solo hacen algo si es el remedio que de verdad encaja con el tipo de incidente.',
+      en: 'An on-call agent. A from-scratch isolation forest watches three simulated services and opens an incident when it flags a sustained anomaly. An agent (react-agent-loop, over real MCP tools) can then investigate — read the metric history and logs, diagnose, and recommend restart_service or scale_service — both of which refuse to run without a human clicking approve, and even approved, only do something when they\'re the remedy that actually matches the incident\'s kind.',
+    },
+    highlights: {
+      es: [
+        'Bug de calibración real, encontrado midiendo: la primera versión de los incidentes sintéticos solo movía una métrica cada uno, y el recall medido del detector era del 7% — un Isolation Forest separa por una característica aleatoria en cada nodo, así que una anomalía de un solo eje se confunde con ruido. Corregir los escenarios para mover métricas correlacionadas (como lo haría un incidente real) arregló el detector sin tocar su propio código.',
+        'Aplicar el remedio equivocado (escalar réplicas para un proceso colgado, o reiniciar para un problema de capacidad) se acepta y no hace nada — el feed en vivo solo atenúa un incidente cuando se aplicó el remedio que de verdad le corresponde.',
+        'Los logs se sintetizan solo a partir de umbrales de métricas, nunca del tipo de escenario: el agente tiene que diagnosticar por síntomas, igual que con un log real.',
+        '66 tests en todo el monorepo, incluidos dos contra subprocesos MCP reales.',
+      ],
+      en: [
+        "A real calibration bug, found by measuring: the first version of the synthetic incidents moved only one metric each, and the detector's own measured recall was 7% — an isolation forest splits on a random feature at every node, so a single-axis anomaly reads as noise. Fixing the scenarios to move correlated metrics, the way a real incident actually behaves, fixed the detector without touching its own code.",
+        "Applying the wrong remedy (scaling replicas for a stuck process, or restarting for a capacity problem) is accepted and does nothing — the live feed only decays an incident once the remedy that actually matches it was used.",
+        'Logs are synthesized from metric thresholds only, never from the scenario label: the agent has to diagnose from symptoms, the same as it would from a real log tail.',
+        '66 tests across the whole monorepo, including two against real MCP subprocesses.',
+      ],
+    },
+    tech: ['TypeScript', 'React', 'Fastify', 'MCP', 'react-agent-loop', 'Ollama', 'Server-Sent Events', 'npm workspaces'],
+    links: {
+      github: 'https://github.com/JuanMiguelAbellan/incident-copilot',
+    },
+  },
+  {
+    id: 'ai-security-reviewer',
+    featured: true,
+    title: 'AI Security Reviewer',
+    summary: {
+      es: 'Seis detectores de vulnerabilidades hechos desde cero; dos de ellos demostrados explotables de verdad, no solo detectados.',
+      en: 'Six from-scratch vulnerability detectors; two of them proven exploitable for real, not just matched.',
+    },
+    description: {
+      es: 'Escanea un repositorio TypeScript/JavaScript en busca de seis clases de vulnerabilidad con detectores propios sobre el AST (sin librería de análisis estático), y demuestra dos de ellas explotables de verdad — no solo un patrón que coincide — ejecutando el código vulnerable contra un fixture real y comprobando que el ataque funciona.',
+      en: 'Scans a TypeScript/JavaScript codebase for six vulnerability classes with from-scratch AST detectors (no static-analysis library), and proves two of them exploitable for real — not just a pattern match — by running the vulnerable code against a real fixture and checking the exploit actually worked.',
+    },
+    highlights: {
+      es: [
+        'Dos pruebas reales, no imaginadas por un modelo: un argumento "host" manipulado hace que exec() ejecute un segundo comando de shell arbitrario; un nombre de fichero "../" lee un secreto fuera del directorio al que una función debía confinarse — ambas comprobadas por su efecto real (un fichero marcador creado, un secreto leído), no por el texto de salida.',
+        'Cada hallazgo se etiqueta con su confianza real: "verified exploitable" solo en los dos con prueba ejecutada; los otros cuatro son coincidencias de AST sólidas pero no verificadas de forma independiente, validadas contra pares de fixtures vulnerable/seguro escritos a mano.',
+        'Ningún hallazgo depende de un modelo para sostenerse: cada detector lleva su propia descripción y solución; Ollama (opcional) solo añade una explicación extra si hay un modelo local disponible, y si no, el hallazgo se queda tal cual — misma postura que rag-template.',
+        'También se expone como servidor MCP de solo lectura (scan_repo), confinado a una carpeta permitida con la misma defensa de límites que docs-search-mcp usa para la suya.',
+        '40 tests: cada detector (verdadero positivo y verdadero negativo), el escáner completo, los dos exploits reales, el informe HTML y un cliente/servidor MCP real.',
+      ],
+      en: [
+        "Two real proofs, not something a model imagined: a crafted \"host\" argument makes exec() run an arbitrary second shell command; a \"../\" filename reads a secret outside the directory a function was meant to confine itself to — both checked by their real side effect (a marker file created, a secret actually read), not by output text.",
+        'Every finding is labeled with its real confidence: "verified exploitable" only for the two with an executed proof; the other four are solid AST matches, not independently verified, validated against hand-written vulnerable/safe fixture pairs.',
+        "No finding depends on a model to stand on its own: each detector carries its own description and fix; Ollama (optional) only adds an extra explanation when a local model is reachable, and leaves the finding exactly as it was otherwise — same stance as rag-template.",
+        "Also exposed as a read-only MCP server (scan_repo), confined to an allowed folder with the same boundary defense docs-search-mcp uses for its own.",
+        '40 tests: every detector (true positive and true negative), the full scanner, both real exploits, the HTML report, and a real MCP client/server round trip.',
+      ],
+    },
+    tech: ['TypeScript', 'MCP', 'Ollama', 'Security', 'AST', 'Node.js'],
+    links: {
+      github: 'https://github.com/JuanMiguelAbellan/ai-security-reviewer',
+    },
+  },
+  {
     id: 'reciclab2b',
     featured: false,
     title: 'ReciclaB2B',
