@@ -72,6 +72,7 @@ export const projects = [
     },
     tech: ['TypeScript', 'React', 'Fastify', 'MCP', 'react-agent-loop', 'Ollama', 'Server-Sent Events', 'npm workspaces'],
     links: {
+      demo: 'https://incident-copilot-jmabellan.vercel.app',
       github: 'https://github.com/JuanMiguelAbellan/incident-copilot',
     },
   },
